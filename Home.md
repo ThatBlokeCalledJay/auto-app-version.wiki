@@ -1,7 +1,16 @@
-# Please note, this read me is a WIP and will be improved upon.
-
-# auto-app-version
+## AutoAppVersion
 An Azure DevOps build and release task designed to automatically increment your app's version number.  
+  
+### Please note, this read me is a WIP and will be improved upon.
+  
+## TODO:
+
+  - [ ] Better Docs.
+  - [ ] Implement error handling and better user feedback.
+  
+## This Is Currently Used With:
+  - Azure DevOps Pipelines.
+  - DotNet Core Projects written in C#.
   
 ## So what is this? Simply put...
 Don't worry about incrementing you're app's version number everytime you commit/integrate and deploy small patch updates, there's going to be a lot of them. Let AutoAppVersion increment the patch version for you. When you are ready to release a new Major or Minor version, simply update those version segmants like normal in your csporj file, and AutoAppVersion will reset the patch segment for you.
@@ -136,4 +145,3 @@ Notice how second or third masked values are always 0, this is because a higher 
   
 ## WIP Notes
 Your csproj file may have multiple `<PropertyGroup>` elements. This isn't a problem, however AutoAppVersion will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.
-
