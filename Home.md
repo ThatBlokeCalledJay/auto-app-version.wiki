@@ -128,11 +128,11 @@ Major (Highest Priority)
 Minor (Medium Priority)  
 Patch (Lowest Priority)  
   
-If we take the version mask example above `1.0.$`. The final version output will always start with `1.0.` and patch will be incremented. Lets say you've deployed, several times without manually updating your Major and Minor versions, and the current version number is `1.0.14`. Incrementing either Major or Minor segments now will cause the patch value to return to 0.  
+If we take the version mask example above `1.0.$`. The final version output will always start with `1.0.` and patch will be incremented. Lets say you've deployed, several times, without manually updating your Major and Minor versions, and the current version number is `1.0.14`. Incrementing either Major or Minor segments now will cause the patch value to return to 0.  
   
 e.g from `<Version>1.0.$</Version>` to `<Version>1.1.$</Version>` the next output number will be `1.1.0`, `1.1.1`, `1.1.2` etc.  
   
-the same will happen if you increment the Major version:  
+The same will happen if you increment the Major version:  
   
 e.g from `<Version>1.1.$</Version>` to `<Version>2.1.$</Version>` the next output number will be `2.1.0`, `2.1.1`, `2.1.2` etc.  
   
@@ -159,9 +159,9 @@ Notice how second or third masked values are always 0. This is because a higher 
   
   
 ## WIP Notes
-Your csproj file may have multiple `<PropertyGroup>` elements. This isn't a problem, however AutoAppVersion will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
+Your csproj file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, AutoAppVersion will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
   
 Currently version suffix isn't supported (the hyphen on the patch version) e.g. '10.6.9-rc'  
   
 ## Important Shout Out:
-I just want to say thanks to [Maik van der Gaag](https://github.com/maikvandergaag/msft-extensions/tree/develop/azuredevops/versioncounter) Your project (specifically the api request code) really helped me out.
+I just want to say thanks to [Maik van der Gaag](https://github.com/maikvandergaag/msft-extensions/tree/develop/azuredevops/versioncounter). Your project (specifically the api request code) really helped me out.
