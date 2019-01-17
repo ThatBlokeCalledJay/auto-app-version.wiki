@@ -105,7 +105,7 @@ Set your version number in your project's csproj file. It is here you will be de
 </Project>
 ```
   
-Decide which segment of your version number you want to automate. Though, you can automate the Major, Minor and Patch segments, it is suggested you only automate the patch segment. Replacing a segment's value with $ informs AutoAppVersion that this segment is to be automated.  
+Decide which segment of your version number you want to automate. Though you can automate the Major, Minor and Patch segments, it is suggested you only automate the patch segment. Replacing a segment's value with $ informs AutoAppVersion that this segment is to be automated.  
   
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
