@@ -68,7 +68,7 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
   
 5. Populate the task inputs:  
 * select the target csproj. This will be the file where you just set your version mask.
-* Set the name of the `VersionVariable` used to store the current version (In the screenshot above I used AutoVersion)  
+* Set the name of the `VersionVariable` used to store the current version. (In the screenshot above I used AutoVersion).  
 * Provide your [DevOps personal access token](https://docs.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=vsts). I have used a variable to hold this value (DevOpsPAT in the above screen shot).  
   
 Note: The minimum permissions required for your Personal Access Token are **Build:** Read & Execute.  
