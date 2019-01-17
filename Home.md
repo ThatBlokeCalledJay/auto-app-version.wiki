@@ -33,7 +33,7 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
 </Project>
 ```
   
-2. Tell AutoAppVersion which version segment you want to automate (major, minor or patch). In this case we'll automate the patch segment. Replace the patch value (third value) with a $ symbol like so `<Version>1.0.$</Version>`.You have now created a mask.  
+2. Tell AutoAppVersion which version segment you want to automate (major, minor or patch). In this case we'll automate the patch segment. Replace the patch value (third value) with a $ symbol like so `<Version>1.0.$</Version>`. You have now created a mask.  
   
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
