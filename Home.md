@@ -38,4 +38,4 @@ AAV writes the new version number directly into your current build's .csproj fil
 You have options which can stop the build if AAV detects certain potential problems. You can also tell AAV to set your project's FileVersion and AssemblyVersion based on the build's generated version number.  
   
 ### Let's do this.
-Check out the [getting started](https://github.com/ThatBlokeCalledJay/auto-app-version/wiki/Getting-Started) page.
+Check out the [wiki](https://github.com/ThatBlokeCalledJay/auto-app-version/wiki/Getting-Started) on getting started.
