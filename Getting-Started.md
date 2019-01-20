@@ -145,11 +145,22 @@ Here's what happens if you mask your version number any other way then outlined 
   
 Notice how second or third masked values are always 0. This is because a higher priority segment value has been increased. AutoAppVersion will always set lower priority masked segments to 0 if it detects a higher priority segment's value has increased.  
   
-  
-## WIP Notes
+### Important Shout Out:
+I just want to say thanks to [Maik van der Gaag](https://github.com/maikvandergaag/msft-extensions/tree/develop/azuredevops/versioncounter). Your project (specifically the api request code) really helped me out.
+
+# WIP Notes
 Your csproj file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, AutoAppVersion will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
   
 Currently version suffix isn't supported (the hyphen on the patch version) e.g. '10.6.9-rc'  
   
-## Important Shout Out:
-I just want to say thanks to [Maik van der Gaag](https://github.com/maikvandergaag/msft-extensions/tree/develop/azuredevops/versioncounter). Your project (specifically the api request code) really helped me out.
+### Options
+
+**Option Group:** Other Options  
+- **Set Assembly Version:** Write the newly generated version into the the specified .csproj file's `<AssemblyVersion>` if present. 
+- **Set File Version:** Write the newly generated version into the specified .csproj file's `<FileVersion>` if present.  
+  
+**Option Group:** Warning Actions
+- **Stop On No Mask:** If AAV doesn't detect a masked version number in the specified .csproj file, stop the build.  
+- **Stop On Downgrade:** If AAV detects a version number downgrade in the specified .csproj, stop the build.
+
+
