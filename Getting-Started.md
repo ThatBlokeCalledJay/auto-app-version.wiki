@@ -1,9 +1,4 @@
-### AAV Is Currently Used With:
-  - Azure DevOps Pipelines.
-  - DotNet Core Projects written in C#.
-  
-## Introduction...
-Don't worry about incrementing your app's version number every time you commit/integrate and deploy small patch updates. There's going to be a lot of them. Let AutoAppVersion increment the patch version for you. When you are ready to release a new Major or Minor version, simply update those version segments like normal in your csporj file. AutoAppVersion will set the patch segment back to 0 for you. This is really handy when your BuildPipeline automatically packs and pushes NuGet packages. No more "Package with same name and Version number already exists" because you forgot to update the version.  
+> Note: AutoAppVersion has been designed initially to work with Azure DevOps pipelines and DotNet Core C# projects. 
   
 ## Quick Setup Guide: 
 Follow these steps to get things rolling as quickly as possible. After that, have a play.
