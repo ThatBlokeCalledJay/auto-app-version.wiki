@@ -1,24 +1,8 @@
-## AutoAppVersion
-An Azure DevOps build and release task designed to automatically increment your app's version number.  
-  
-### Please note, this read me is a WIP and will be improved upon.
-  
-#### TODO:
-
-  - [ ] Clearer docs.
-    
-#### DONE:
-  
-  - [x] Implement error handling and better user feedback.
-  - [x] Options to set FileVersion and AssemblyVersion.
-  - [x] Provide option to stop on certain warnings.
-  - [x] Fix bug introduced in v1.0.3. AAV wasn't commiting new version back to project file.
-  
 ## This Is Currently Used With:
   - Azure DevOps Pipelines.
   - DotNet Core Projects written in C#.
   
-## So what is this? Example...
+## Introduction...
 Don't worry about incrementing your app's version number every time you commit/integrate and deploy small patch updates. There's going to be a lot of them. Let AutoAppVersion increment the patch version for you. When you are ready to release a new Major or Minor version, simply update those version segments like normal in your csporj file. AutoAppVersion will set the patch segment back to 0 for you. This is really handy when your BuildPipeline automatically packs and pushes NuGet packages. No more "Package with same name and Version number already exists" because you forgot to update the version.  
   
 ## Quick Setup Guide: 
