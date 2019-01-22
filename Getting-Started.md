@@ -105,7 +105,7 @@ Decide which segment of your version number you want to automate. Though you can
   
 A masked segment can mutate in two ways. Standard incrementation, 1, 2, 3, 4 and reset. Reset sets the segment back to 0.
   
-Incrementing higher priority segments will result in lower priority and masked segments being set back to 0.
+Incrementing higher priority segments will result in lower priority, masked segments being set back to 0.
   
 Major (Highest Priority)  
 Minor (Medium Priority)  
