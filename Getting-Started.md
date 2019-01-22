@@ -1,9 +1,9 @@
-> Note: AutoAppVersion has been designed initially to work with Azure DevOps pipelines and DotNet Core C# projects. 
+> Note: AutoAppVersion has been designed initially to work with Azure DevOps pipelines and DotNet Core projects. 
   
 ## Quick Setup Guide: 
 Follow these steps to get things rolling as quickly as possible. After that, have a play.
   
-1. In your csproj file make sure you have a version element. If you're looking for this extension then you will most likely know exactly what that is already. If not, it should be defined something like this:  
+1. In your project file (.csproj or .vbproj), make sure you have a version element. If you're looking for this extension then you will most likely know exactly what that is already. If not, it should be defined something like this:  
   
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -50,7 +50,7 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
   
   
 5. Populate the task inputs:  
-* select the target csproj. This will be the file where you just set your version mask.
+* select the target project file (.csproj or .vbproj). This will be the file where you just set your version mask.
 * Set the name of the `VersionVariable` used to store the current version. (In the screenshot above I used AutoVersion).  
 * Provide your [DevOps personal access token](https://docs.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=vsts). I have used a variable to hold this value (DevOpsPAT in the above screen shot).  
   
@@ -67,7 +67,7 @@ Note: The minimum permissions required for your Personal Access Token are **Buil
 ## That's it!!!
   
 ### What exactly is going on?  
-AutoAppVersion will read the selected csproj file, looking for the version element. Depending on the the version mask, and a version number saved from your previous build, a new version number will be generated. The new version number will be saved back into the build's csproj file. Additional pipeline tasks such as deploying and packing will now make use of the new, incremented, version number inside the csproj file.  
+AutoAppVersion will read the selected project file, looking for the version element. Depending on the the version mask, and a version number saved from your previous build, a new version number will be generated. The new version number will be saved back into the build's project file. Additional pipeline tasks such as deploying and packing will now make use of the new, incremented, version number inside the project file.  
 
 AutoAppVersion will also update your build's `VersionVariable` via the Azure DevOps Api. (This is why your DevOps PAT is required for authenticating the request). If you keep an eye on your `VersionVariable` you will see it automaticvally increment after each build or release. 
   
@@ -75,7 +75,7 @@ AutoAppVersion will also update your build's `VersionVariable` via the Azure Dev
 I simply made this because I kept on forgetting to update my version number whenever I committed a change. Utilising Azure DevOps CD/CI pipelines, and in some cases automatically re-packing and pushing packages meant that, if (and when) I forgot to update the version number, the release pipeline would fail because "Package with same name and Version number already exists"
 
 ### Setting up in a little more detail. 
-Set your version number in your project's csproj file. It is here you will be defining your version mask. Typically if you are planning on packaging your project, you will already have a `<PropertyGroup>` element which defines certain package information. It's the `<Version>` element we care about.
+Set your version number in your project file. It is here you will be defining your version mask. Typically if you are planning on packaging your project, you will already have a `<PropertyGroup>` element which defines certain package information. It's the `<Version>` element we care about.
   
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -144,18 +144,18 @@ Notice how second or third masked values are always 0. This is because a higher 
 I just want to say thanks to [Maik van der Gaag](https://github.com/maikvandergaag/msft-extensions/tree/develop/azuredevops/versioncounter). Your project (specifically the api request code) really helped me out.
 
 # WIP Notes
-Your csproj file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, AutoAppVersion will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
+Your project file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, AutoAppVersion will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
   
 Currently version suffix isn't supported (the hyphen on the patch version) e.g. '10.6.9-rc'  
   
 ### Options
 
 **Option Group:** Other Options  
-- **Set Assembly Version:** Write the newly generated version into the the specified .csproj file's `<AssemblyVersion>` if present. 
-- **Set File Version:** Write the newly generated version into the specified .csproj file's `<FileVersion>` if present.  
+- **Set Assembly Version:** Write the newly generated version into the the specified project file's `<AssemblyVersion>` if present. 
+- **Set File Version:** Write the newly generated version into the specified project file's `<FileVersion>` if present.  
   
 **Option Group:** Warning Actions
-- **Stop On No Mask:** If AAV doesn't detect a masked version number in the specified .csproj file, stop the build.  
-- **Stop On Downgrade:** If AAV detects a version number downgrade in the specified .csproj, stop the build.
+- **Stop On No Mask:** If AAV doesn't detect a masked version number in the specified project file, stop the build.  
+- **Stop On Downgrade:** If AAV detects a version number downgrade in the specified project, stop the build.
 
 
