@@ -1,6 +1,6 @@
 Automatic application versioning that not only persits between builds, but also doesn't depend on the build number. Below is an example showing how this extension could be used.  
   
-> Note: AutoAppVersion has been designed initially to work with Azure DevOps pipelines and DotNet Core C# projects.
+> Note: AutoAppVersion has been designed initially to work with Azure DevOps pipelines and DotNet Core projects.
   
 ### Set your version mask inside your app's project file (.csproj or .vbproj).  
   
