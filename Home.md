@@ -1,3 +1,4 @@
+## AutoAppVersion.
 Automatic application versioning that not only persits between builds, but also doesn't depend on the build number. Below is an example showing how this extension could be used.  
   
 > Note: AutoAppVersion has been designed initially to work with Azure DevOps pipelines and DotNet Core projects.
@@ -34,10 +35,11 @@ AAV will detect the major version has increased, and restart the masked incremen
 > 2.0.2  
 > 2.0.3  
   
-AAV writes the new version number directly into your current build's .csproj file allowing any following tasks to utilize the project version like normal. The new version is also saved to a variable defined in your build definition.  
+AAV writes the new version number directly into your current build's project file allowing any following tasks to utilize the project version like normal. The new version is also saved to a variable defined in your build definition.  
   
 ### Extra stuff.
 You have options which can stop the build if AAV detects certain potential problems. You can also tell AAV to set your project's FileVersion and AssemblyVersion based on the build's generated version number.  
   
-### Let's do this.
-Check out the [wiki](https://github.com/ThatBlokeCalledJay/auto-app-version/wiki/Getting-Started) on getting started.
+### Need help setting up?
+Check out the [wiki](https://github.com/ThatBlokeCalledJay/auto-app-version/wiki/Getting-Started) on getting started.  
+  
