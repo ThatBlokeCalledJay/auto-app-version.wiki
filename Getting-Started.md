@@ -65,7 +65,7 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
 **6. Save and Test**: Save your build definition, then commit your project changes, and let your pipeline do the rest.
   
 ## What exactly is going on?  
-AutoAppVersion will read the selected project file, looking for the version element. Depending on the the version mask, and a version number saved from your previous build, a new version number will be generated. The new version number will be saved back into the build's project file. Additional pipeline tasks such as deploying and packing will now make use of the new, incremented, version number inside the project file.  
+[AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will read the selected project file, looking for the version element. Depending on the the version mask, and a version number saved from your previous build, a new version number will be generated. The new version number will be saved back into the build's project file. Additional pipeline tasks such as deploying and packing will now make use of the new, incremented, version number inside the project file.  
 
 [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will also update your build's `VersionVariable` via the Azure DevOps Api. (This is why your DevOps PAT is required for authenticating the request). If you keep an eye on your `VersionVariable` you will see it automaticvally increment after each build or release. 
   
@@ -73,7 +73,7 @@ AutoAppVersion will read the selected project file, looking for the version elem
 I simply made this because I kept on forgetting to update my version number whenever I committed a change. Utilising Azure DevOps CD/CI pipelines, and in some cases automatically re-packing and pushing packages meant that, if (and when) I forgot to update the version number, the release pipeline would fail because "Package with same name and Version number already exists"
 
 ## A little more detail. 
-Set your version number in your project file. It is here you will be defining your version mask. Typically if you are planning on packaging your project, you will already have a `<PropertyGroup>` element which defines certain package information including `Version`. It's the `<Version>` element we care about.
+Set your version number in your project file. It is here you will be defining your version mask. Typically if you are planning on packaging your project, you will already have a `<PropertyGroup>` element which defines certain package information including `<Version>`. It's the `<Version>` element we care about.
   
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -114,7 +114,7 @@ Option Group: *Warning Actions*
 > **Note:** An environment variable name should be less than 256 characters and not contain Any whitespace.
 
 ## Set Assembly Version and File Version.
-If `Set Assembly Version` or `Set File Version` have been selected, their corresponding element must exist in the same \<PropertyGroup\> as your masked \<Version\> element. 
+If `Set Assembly Version` or `Set File Version` have been selected, their corresponding element should exist in the same `<PropertyGroup>` as your masked `<Version>` element. 
 ```xml
 <PropertyGroup>
     ...
@@ -134,7 +134,7 @@ The contents of the corresponding element will be overwritten when the [AAV](htt
     <FileVersion>1.0.11.0</FileVersion>
 </PropertyGroup>
 ```  
-If the corresponding elements are missing from the PropertyGroup, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will skip attempting to set the value/values and continue.  
+> **Note:** If the corresponding elements are missing from the PropertyGroup, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will skip attempting to set the value/values and continue.  
 
 ## General automated behaviour.
   
