@@ -105,7 +105,7 @@ Decide which segment of your version number you want to automate. Though you can
 Option Group: *Other Options*
 - `Set Assembly Version:` Write the newly generated version into the the specified project file's `<AssemblyVersion>` if present. 
 - `Set File Version:` Write the newly generated version into the specified project file's `<FileVersion>` if present.  
-- `Environment Variable Name:` If set, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will apply the newly generated version number to to an environment variable with the specified name. This environment variable and it's value will be available to all preceding tasks.  
+- `Environment Variable Name:` If set, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will apply the newly generated version number to to an environment variable with the specified name. This environment variable and it's value will be available to all proceding tasks.  
   
 Option Group: *Warning Actions*
 - `Stop On No Mask:` If [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) doesn't detect a masked version number in the specified project file, stop the build.  
