@@ -100,7 +100,7 @@ Decide which segment of your version number you want to automate. Though you can
 ```
 > Your project file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
 
-## Task Options
+## Task options
 
 Option Group: *Other Options*
 - `Set Assembly Version:` Write the newly generated version into the the specified project file's `<AssemblyVersion>` if present. 
@@ -170,12 +170,12 @@ Here's what happens if you mask your version number any other way then outlined 
 `<Version>$.0.0</Version>` = `0.0.0`, `1.0.0`, `2.0.0`, `3.0.0`  
 `<Version>$.5.8</Version>` = `0.5.8`, `1.5.8`, `2.5.8`, `3.5.8`  
   
-## Multi mask...
+## Multi masking.
 `<Version>$.5.$</Version>` = `0.5.0`, `1.5.0`, `2.5.0`, `3.5.0`  
 `<Version>1.$.$</Version>` = `1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`  
 `<Version>$.$.$</Version>` = `0.0.0`, `1.0.0`, `2.0.0`, `3.0.0`  
   
 Notice how second or third masked values are always 0. This is because a higher priority segment value has been increased. [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will always set lower priority masked segments to 0 if it detects a higher priority segment's value has increased.  
 
-## Important Shout Out:
+## Important shout out.
 I just want to say thanks to [Maik van der Gaag](https://github.com/maikvandergaag/msft-extensions/tree/develop/azuredevops/versioncounter). Your project (specifically the api request code) really helped me out.
