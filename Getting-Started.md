@@ -58,7 +58,7 @@ Note: The minimum permissions required for your Personal Access Token are **Buil
   
 ---
   
-![AutoAppVersion Task Inputs](https://thatblokecalledjay.blob.core.windows.net/public-images/aav/inputs.png?raw=true "AutoAppVersion task inputs")  
+![AutoAppVersion Task Inputs](https://thatblokecalledjay.blob.core.windows.net/public-images/aav/inputs2.png?raw=true "AutoAppVersion task inputs")  
   
 ---
   
