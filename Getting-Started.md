@@ -1,6 +1,6 @@
 > Note: AutoAppVersion has been designed initially to work with Azure DevOps pipelines and DotNet Core projects. 
   
-## Quick Setup Guide: 
+## AAV: Quick Setup Guide: 
 Follow these steps to get things rolling as quickly as possible. After that, have a play.
   
 **1. Setup Your Project File:** In your project file (.csproj or .vbproj), make sure you have a version element. If you're looking for this extension then you will most likely know exactly what that is already. If not, it should be defined something like this:  
@@ -16,7 +16,7 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
 </Project>
 ```
   
-**2. Configure Your Mask:** Tell AutoAppVersion which version segment you want to automate (major, minor or patch). In this case we'll automate the patch segment. Replace the patch value (third value) with a $ symbol like so `<Version>1.0.$</Version>`. You have now created a mask.  
+**2. Configure Your Mask:** Tell [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) which version segment you want to automate (major, minor or patch). In this case we'll automate the patch segment. Replace the patch value (third value) with a $ symbol like so `<Version>1.0.$</Version>`. You have now created a mask.  
   
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -38,8 +38,8 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
 ---  
   
 **4. Setup Build Variables.**  
-  * A `VersionVariable` to hold the the latest version number. (Ideally, you should initiate this with your app's current version e.g '3.6.24'). This variable will be automatically updated by AutoAppVersion and used to provide a new version number on each build. In the screenshot below, I have called mine `AutoVersion`.  
-  * A variable to hold your [DevOps Personal Access Token](https://docs.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=vsts). Why do you need a PAT? AutoAppVersion has to update your `VersionVariable` via the DevOps api. Your PAT is required for authentication.
+  * A `VersionVariable` to hold the the latest version number. (Ideally, you should initiate this with your app's current version e.g '3.6.24'). This variable will be automatically updated by [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) and used to provide a new version number on each build. In the screenshot below, I have called mine `AutoVersion`.  
+  * A variable to hold your [DevOps Personal Access Token](https://docs.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=vsts). Why do you need a PAT? [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) has to update your `VersionVariable` via the DevOps api. Your PAT is required for authentication.
   
   
 ---  
@@ -67,7 +67,7 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
 ## What exactly is going on?  
 AutoAppVersion will read the selected project file, looking for the version element. Depending on the the version mask, and a version number saved from your previous build, a new version number will be generated. The new version number will be saved back into the build's project file. Additional pipeline tasks such as deploying and packing will now make use of the new, incremented, version number inside the project file.  
 
-AutoAppVersion will also update your build's `VersionVariable` via the Azure DevOps Api. (This is why your DevOps PAT is required for authenticating the request). If you keep an eye on your `VersionVariable` you will see it automaticvally increment after each build or release. 
+[AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will also update your build's `VersionVariable` via the Azure DevOps Api. (This is why your DevOps PAT is required for authenticating the request). If you keep an eye on your `VersionVariable` you will see it automaticvally increment after each build or release. 
   
 ## Why would anyone need this?
 I simply made this because I kept on forgetting to update my version number whenever I committed a change. Utilising Azure DevOps CD/CI pipelines, and in some cases automatically re-packing and pushing packages meant that, if (and when) I forgot to update the version number, the release pipeline would fail because "Package with same name and Version number already exists"
@@ -86,7 +86,7 @@ Set your version number in your project file. It is here you will be defining yo
 </Project>
 ```
   
-Decide which segment of your version number you want to automate. Though you can automate the Major, Minor and Patch segments, it is suggested you only automate the patch segment. Replacing a segment's value with $ informs AutoAppVersion that this segment is to be automated.  
+Decide which segment of your version number you want to automate. Though you can automate the Major, Minor and Patch segments, it is suggested you only automate the patch segment. Replacing a segment's value with $ informs [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) that this segment is to be automated.  
   
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -98,19 +98,19 @@ Decide which segment of your version number you want to automate. Though you can
     ...
 </Project>
 ```
-> Your project file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, AutoAppVersion will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
+> Your project file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
 
 ## Task Options
 
 Option Group: *Other Options*
 - `Set Assembly Version:` Write the newly generated version into the the specified project file's `<AssemblyVersion>` if present. 
 - `Set File Version:` Write the newly generated version into the specified project file's `<FileVersion>` if present.  
-- `Environment Variable Name:` If set, AAV will apply the newly generated version number to to an environment variable with the specified name. This environment variable and it's value will be available to all preceding tasks.  
+- `Environment Variable Name:` If set, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will apply the newly generated version number to to an environment variable with the specified name. This environment variable and it's value will be available to all preceding tasks.  
   
 Option Group: *Warning Actions*
-- `Stop On No Mask:` If AAV doesn't detect a masked version number in the specified project file, stop the build.  
-- `Stop On Downgrade:` If AAV detects a version number downgrade in the specified project, stop the build.
-- `Stop On Invalid Environment Variable Name:` Stop the build if AAV detects you have provided an invalid environment variable name.
+- `Stop On No Mask:` If [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) doesn't detect a masked version number in the specified project file, stop the build.  
+- `Stop On Downgrade:` If [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) detects a version number downgrade in the specified project, stop the build.
+- `Stop On Invalid Environment Variable Name:` Stop the build if [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) detects you have provided an invalid environment variable name.
 > An environment variable name should be less than 256 characters and not contain Any whitespace.
 
 ## Set Assembly Version and File Version.
@@ -124,7 +124,7 @@ If `Set Assembly Version` or `Set File Version` have been selected, their corres
     <FileVersion></FileVersion>
 </PropertyGroup>
 ```
-The contents of the corresponding element will be overwritten when the AAV task runs. Your project file will look something like this on completion.
+The contents of the corresponding element will be overwritten when the [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) task runs. Your project file will look something like this on completion.
 ```xml
 <PropertyGroup>
     ...
@@ -134,7 +134,7 @@ The contents of the corresponding element will be overwritten when the AAV task 
     <FileVersion>1.0.11.0</FileVersion>
 </PropertyGroup>
 ```  
-If the corresponding elements are missing from the PropertyGroup, AAV will skip attempting to set the value/values and continue.  
+If the corresponding elements are missing from the PropertyGroup, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will skip attempting to set the value/values and continue.  
 
 ## General automated behaviour
   
@@ -154,9 +154,9 @@ The same will happen if you increment the Major version:
   
 e.g from `<Version>1.1.$</Version>` to `<Version>2.1.$</Version>` the next output number will be `2.1.0`, `2.1.1`, `2.1.2` etc.  
   
-Any version segment that is hardcoded is still your responsibility to maintain. In the examples above, if you had changed your minor version number from `<Version>1.0.$</Version>` to `<Version>1.1.$</Version>`, then you wanted to increase the major version to 2, it is your responsibility to reset the minor version e.g `<Version>2.0.$</Version>`. AutoAppVersion will acknowledge this change and set the patch value back to 0 on the next deployment.  
+Any version segment that is hardcoded is still your responsibility to maintain. In the examples above, if you had changed your minor version number from `<Version>1.0.$</Version>` to `<Version>1.1.$</Version>`, then you wanted to increase the major version to 2, it is your responsibility to reset the minor version e.g `<Version>2.0.$</Version>`. [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will acknowledge this change and set the patch value back to 0 on the next deployment.  
   
-AutoAppVersion will now save the new version number so it knows where to increment from, on the next build. This is done by api, a http request is made against the current pipeline definition and the specified `VersionVariable` is updated.
+[AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will now save the new version number so it knows where to increment from, on the next build. This is done by api, a http request is made against the current pipeline definition and the specified `VersionVariable` is updated.
   
 Finally, the newly calculated version number is saved back to the project file, ultimately overwriting the mask. Don't be alarmed by this. These files are only for use during this particular build or release.  
   
@@ -175,7 +175,7 @@ Here's what happens if you mask your version number any other way then outlined 
 `<Version>1.$.$</Version>` = `1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`  
 `<Version>$.$.$</Version>` = `0.0.0`, `1.0.0`, `2.0.0`, `3.0.0`  
   
-Notice how second or third masked values are always 0. This is because a higher priority segment value has been increased. AutoAppVersion will always set lower priority masked segments to 0 if it detects a higher priority segment's value has increased.  
+Notice how second or third masked values are always 0. This is because a higher priority segment value has been increased. [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will always set lower priority masked segments to 0 if it detects a higher priority segment's value has increased.  
 
 ## Important Shout Out:
 I just want to say thanks to [Maik van der Gaag](https://github.com/maikvandergaag/msft-extensions/tree/develop/azuredevops/versioncounter). Your project (specifically the api request code) really helped me out.
