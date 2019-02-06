@@ -1,6 +1,6 @@
 > Note: AutoAppVersion has been designed initially to work with Azure DevOps pipelines and DotNet Core projects. 
   
-### Quick Setup Guide: 
+## Quick Setup Guide: 
 Follow these steps to get things rolling as quickly as possible. After that, have a play.
   
 1. In your project file (.csproj or .vbproj), make sure you have a version element. If you're looking for this extension then you will most likely know exactly what that is already. If not, it should be defined something like this:  
@@ -64,15 +64,15 @@ Note: The minimum permissions required for your Personal Access Token are **Buil
   
 6. Commit your project changes, and let your pipeline do the rest.
   
-#### What exactly is going on?  
+## What exactly is going on?  
 AutoAppVersion will read the selected project file, looking for the version element. Depending on the the version mask, and a version number saved from your previous build, a new version number will be generated. The new version number will be saved back into the build's project file. Additional pipeline tasks such as deploying and packing will now make use of the new, incremented, version number inside the project file.  
 
 AutoAppVersion will also update your build's `VersionVariable` via the Azure DevOps Api. (This is why your DevOps PAT is required for authenticating the request). If you keep an eye on your `VersionVariable` you will see it automaticvally increment after each build or release. 
   
-#### Why would anyone need this?
+## Why would anyone need this?
 I simply made this because I kept on forgetting to update my version number whenever I committed a change. Utilising Azure DevOps CD/CI pipelines, and in some cases automatically re-packing and pushing packages meant that, if (and when) I forgot to update the version number, the release pipeline would fail because "Package with same name and Version number already exists"
 
-### A little more detail. 
+## A little more detail. 
 Set your version number in your project file. It is here you will be defining your version mask. Typically if you are planning on packaging your project, you will already have a `<PropertyGroup>` element which defines certain package information including `Version`. It's the `<Version>` element we care about.
   
 ```xml
@@ -100,7 +100,7 @@ Decide which segment of your version number you want to automate. Though you can
 ```
 > Your project file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, AutoAppVersion will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
 
-#### Task Options
+## Task Options
 
 Option Group: *Other Options*
 - `Set Assembly Version:` Write the newly generated version into the the specified project file's `<AssemblyVersion>` if present. 
@@ -113,7 +113,7 @@ Option Group: *Warning Actions*
 - `Stop On Invalid Environment Variable Name:` Stop the build if AAV detects you have provided an invalid environment variable name.
 > An environment variable name should be less than 256 characters and not contain Any whitespace.
 
-#### Set Assembly Version and File Version.
+## Set Assembly Version and File Version.
 If `Set Assembly Version` or `Set File Version` have been selected, their corresponding element must exist in the same \<PropertyGroup\> as your masked \<Version\> element. 
 ```xml
 <PropertyGroup>
@@ -136,7 +136,7 @@ The contents of the corresponding element will be overwritten when the AAV task 
 ```  
 If the corresponding elements are missing from the PropertyGroup, AAV will skip attempting to set the value/values and continue.  
 
-#### General automated behaviour
+## General automated behaviour
   
 A masked segment can mutate in two ways. Standard incrementation, 1, 2, 3, 4 and reset. Reset sets the segment back to 0.
   
@@ -162,7 +162,7 @@ Finally, the newly calculated version number is saved back to the project file, 
   
 > Currently version suffix isn't supported (the hyphen on the patch version) e.g. '10.6.9-rc'  
 
-#### What happens if...
+## What happens if...
 Here's what happens if you mask your version number any other way then outlined above:  
   
 `<Version>2.$.0</Version>` = `2.0.0`, `2.1.0`, `2.2.0`, `2.3.0`  
@@ -170,12 +170,12 @@ Here's what happens if you mask your version number any other way then outlined 
 `<Version>$.0.0</Version>` = `0.0.0`, `1.0.0`, `2.0.0`, `3.0.0`  
 `<Version>$.5.8</Version>` = `0.5.8`, `1.5.8`, `2.5.8`, `3.5.8`  
   
-#### Multi mask...
+## Multi mask...
 `<Version>$.5.$</Version>` = `0.5.0`, `1.5.0`, `2.5.0`, `3.5.0`  
 `<Version>1.$.$</Version>` = `1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`  
 `<Version>$.$.$</Version>` = `0.0.0`, `1.0.0`, `2.0.0`, `3.0.0`  
   
 Notice how second or third masked values are always 0. This is because a higher priority segment value has been increased. AutoAppVersion will always set lower priority masked segments to 0 if it detects a higher priority segment's value has increased.  
 
-#### Important Shout Out:
+## Important Shout Out:
 I just want to say thanks to [Maik van der Gaag](https://github.com/maikvandergaag/msft-extensions/tree/develop/azuredevops/versioncounter). Your project (specifically the api request code) really helped me out.
