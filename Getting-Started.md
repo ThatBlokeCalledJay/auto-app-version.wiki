@@ -178,4 +178,4 @@ Here's what happens if you mask your version number any other way then outlined 
 Notice how second or third masked values are always 0. This is because a higher priority segment value has been increased. [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will always set lower priority masked segments to 0 if it detects a higher priority segment's value has increased.  
 
 ## Important shout out.
-I just want to say thanks to [Maik van der Gaag](https://github.com/maikvandergaag/msft-extensions/tree/develop/azuredevops/versioncounter). Your project (specifically the api request code) really helped me out.
+I just want to say thanks to [Maik van der Gaag](https://github.com/maikvandergaag/msft-extensions/tree/master/azuredevops/versioncounter). Your project (specifically the api request code) really helped me out.
