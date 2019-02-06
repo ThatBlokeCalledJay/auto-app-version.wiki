@@ -1,4 +1,4 @@
-> Note: AutoAppVersion has been designed initially to work with Azure DevOps pipelines and DotNet Core projects. 
+> **Note:** AutoAppVersion has been designed initially to work with Azure DevOps pipelines and DotNet Core projects. 
   
 ## AAV: Quick Setup Guide. 
 Follow these steps to get things rolling as quickly as possible. After that, have a play.
@@ -54,7 +54,7 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
 * Set the name of the `VersionVariable` used to store the current version. (In the screenshot above I used AutoVersion).  
 * Provide your [DevOps personal access token](https://docs.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=vsts). I have used a variable to hold this value (DevOpsPAT in the above screen shot).  
   
-> Note: The minimum permissions required for your Personal Access Token are **Build:** Read & Execute.  
+> **Note:** The minimum permissions required for your Personal Access Token are **Build:** Read & Execute.  
   
 ---
   
@@ -98,7 +98,7 @@ Decide which segment of your version number you want to automate. Though you can
     ...
 </Project>
 ```
-> Your project file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
+> **Note:** Your project file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
 
 ## Task options.
 
@@ -111,7 +111,7 @@ Option Group: *Warning Actions*
 - `Stop On No Mask:` If [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) doesn't detect a masked version number in the specified project file, stop the build.  
 - `Stop On Downgrade:` If [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) detects a version number downgrade in the specified project, stop the build.
 - `Stop On Invalid Environment Variable Name:` Stop the build if [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) detects you have provided an invalid environment variable name.
-> An environment variable name should be less than 256 characters and not contain Any whitespace.
+> **Note:** An environment variable name should be less than 256 characters and not contain Any whitespace.
 
 ## Set Assembly Version and File Version.
 If `Set Assembly Version` or `Set File Version` have been selected, their corresponding element must exist in the same \<PropertyGroup\> as your masked \<Version\> element. 
@@ -160,7 +160,7 @@ Any version segment that is hardcoded is still your responsibility to maintain. 
   
 Finally, the newly calculated version number is saved back to the project file, ultimately overwriting the mask. Don't be alarmed by this. These files are only for use during this particular build or release.  
   
-> Currently version suffix isn't supported (the hyphen on the patch version) e.g. '10.6.9-rc'  
+> **Note:** Currently version suffix isn't supported (the hyphen on the patch version) e.g. '10.6.9-rc'  
 
 ## What happens if...
 Here's what happens if you mask your version number any other way then outlined above:  
