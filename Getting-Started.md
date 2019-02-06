@@ -3,7 +3,7 @@
 ## Quick Setup Guide: 
 Follow these steps to get things rolling as quickly as possible. After that, have a play.
   
-1. In your project file (.csproj or .vbproj), make sure you have a version element. If you're looking for this extension then you will most likely know exactly what that is already. If not, it should be defined something like this:  
+**1. Setup Your Project File:** In your project file (.csproj or .vbproj), make sure you have a version element. If you're looking for this extension then you will most likely know exactly what that is already. If not, it should be defined something like this:  
   
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -16,7 +16,7 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
 </Project>
 ```
   
-2. Tell AutoAppVersion which version segment you want to automate (major, minor or patch). In this case we'll automate the patch segment. Replace the patch value (third value) with a $ symbol like so `<Version>1.0.$</Version>`. You have now created a mask.  
+**2. Configure Your Mask:** Tell AutoAppVersion which version segment you want to automate (major, minor or patch). In this case we'll automate the patch segment. Replace the patch value (third value) with a $ symbol like so `<Version>1.0.$</Version>`. You have now created a mask.  
   
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -29,7 +29,7 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
 </Project>
 ```
   
-3. Add this extension from the MarketPlace, then add the task to your primary agent job. Make sure this task is before any other task that depends on the app's version information.  
+**3. Add This Extension:** from the MarketPlace, then add the task to your primary agent job. Make sure this task is before any other task that depends on the app's version information.  
   
 ---  
   
@@ -37,7 +37,7 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
   
 ---  
   
-4. Setup some variables.  
+**4. Setup Build Variables.**  
   * A `VersionVariable` to hold the the latest version number. (Ideally, you should initiate this with your app's current version e.g '3.6.24'). This variable will be automatically updated by AutoAppVersion and used to provide a new version number on each build. In the screenshot below, I have called mine `AutoVersion`.  
   * A variable to hold your [DevOps Personal Access Token](https://docs.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=vsts). Why do you need a PAT? AutoAppVersion has to update your `VersionVariable` via the DevOps api. Your PAT is required for authentication.
   
@@ -49,12 +49,12 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
 ---  
   
   
-5. Populate the task inputs:  
+**5. Populate The Task Inputs:**  
 * select the target project file (.csproj or .vbproj). This will be the file where you just set your version mask.
 * Set the name of the `VersionVariable` used to store the current version. (In the screenshot above I used AutoVersion).  
 * Provide your [DevOps personal access token](https://docs.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=vsts). I have used a variable to hold this value (DevOpsPAT in the above screen shot).  
   
-Note: The minimum permissions required for your Personal Access Token are **Build:** Read & Execute.  
+> Note: The minimum permissions required for your Personal Access Token are **Build:** Read & Execute.  
   
 ---
   
@@ -62,7 +62,7 @@ Note: The minimum permissions required for your Personal Access Token are **Buil
   
 ---
   
-6. Commit your project changes, and let your pipeline do the rest.
+**6. Save and Test**: Save your build definition, then commit your project changes, and let your pipeline do the rest.
   
 ## What exactly is going on?  
 AutoAppVersion will read the selected project file, looking for the version element. Depending on the the version mask, and a version number saved from your previous build, a new version number will be generated. The new version number will be saved back into the build's project file. Additional pipeline tasks such as deploying and packing will now make use of the new, incremented, version number inside the project file.  
