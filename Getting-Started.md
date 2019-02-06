@@ -1,6 +1,6 @@
 > Note: AutoAppVersion has been designed initially to work with Azure DevOps pipelines and DotNet Core projects. 
   
-## AAV: Quick Setup Guide: 
+## AAV: Quick Setup Guide. 
 Follow these steps to get things rolling as quickly as possible. After that, have a play.
   
 **1. Setup Your Project File:** In your project file (.csproj or .vbproj), make sure you have a version element. If you're looking for this extension then you will most likely know exactly what that is already. If not, it should be defined something like this:  
@@ -100,7 +100,7 @@ Decide which segment of your version number you want to automate. Though you can
 ```
 > Your project file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
 
-## Task options
+## Task options.
 
 Option Group: *Other Options*
 - `Set Assembly Version:` Write the newly generated version into the the specified project file's `<AssemblyVersion>` if present. 
@@ -136,7 +136,7 @@ The contents of the corresponding element will be overwritten when the [AAV](htt
 ```  
 If the corresponding elements are missing from the PropertyGroup, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will skip attempting to set the value/values and continue.  
 
-## General automated behaviour
+## General automated behaviour.
   
 A masked segment can mutate in two ways. Standard incrementation, 1, 2, 3, 4 and reset. Reset sets the segment back to 0.
   
