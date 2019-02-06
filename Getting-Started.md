@@ -98,7 +98,7 @@ Decide which segment of your version number you want to automate. Though you can
     ...
 </Project>
 ```
-> **Note:** Your project file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will only check the first instance of a `<PropertyGroup>` element for the version element. Long story short, put your package info `<PropertyGroup>` element with the version element before any others.  
+> **Note:** Your project file may have multiple `<PropertyGroup>` elements. This isn't a problem. However, [AAV](https://marketplace.visualstudio.com/items?itemName=ThatBlokeCalledJay.thatblokecalledjay-autoappversion) will only check the first instance of a `<PropertyGroup>` element for the `<Version>` element. Long story short, put your package info `<PropertyGroup>` element with the `<Version>` element before any others.  
 
 ## Task options.
 
