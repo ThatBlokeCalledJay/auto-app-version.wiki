@@ -29,6 +29,9 @@ Follow these steps to get things rolling as quickly as possible. After that, hav
 </Project>
 ```
   
+> **Note:** If you are unable to set a version mask inside your project file *(Ref: NETSDK1 Invalid NuGet version string)*, you can use the `Version Mask Override` field to specify the mask in your build task. For more help [click here](https://github.com/ThatBlokeCalledJay/auto-app-version/wiki/Unable-to-Set-Version-Mask-in-Project-File)
+
+  
 **3. Add This Extension:** from the MarketPlace, then add the task to your primary agent job. Make sure this task is before any other task that depends on the app's version information.  
   
 ---  
