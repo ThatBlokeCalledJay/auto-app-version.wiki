@@ -156,15 +156,16 @@ Finally, the newly calculated version number is saved back to the project file, 
 > **Note:** Currently version suffix isn't supported (the hyphen on the patch version) e.g. '10.6.9-rc'  
 
 ## What happens if...
-Here's what happens if you mask your version number any other way then outlined above:  
+Here's what happens if you mask your version number any other way then outlined above. 
+(the masked values here are a combination of the mask and the project file's version):  
   
-
 `2.$.0` = `2.0.0`, `2.1.0`, `2.2.0`, `2.3.0`  
 `2.$.6` = `2.0.6`, `2.1.6`, `2.2.6`, `2.3.6`  
 `$.0.0` = `0.0.0`, `1.0.0`, `2.0.0`, `3.0.0`  
 `$.5.8` = `0.5.8`, `1.5.8`, `2.5.8`, `3.5.8`  
   
 ## Multi masking.
+(the masked values here are a combination of the mask and the project file's version)
 `$.5.$` = `0.5.0`, `1.5.0`, `2.5.0`, `3.5.0`  
 `1.$.$` = `1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`  
 `$.$.$` = `0.0.0`, `1.0.0`, `2.0.0`, `3.0.0`  
